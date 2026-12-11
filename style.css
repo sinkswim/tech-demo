@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --canvas: #edf2ef;
+  --ink: #1d3029;
+  --muted: #4d6259;
+  --line: #cbd8d1;
+  --accent: #17684f;
+  --accent-hover: #10513d;
+  --surface: #f8faf8;
+  --error: #8d302b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+}
+
+.timer-app {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 7vh, 4.5rem) clamp(1.25rem, 5vw, 3rem) 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.page-header {
+  max-width: 100%;
+}
+
+h1 {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.timer {
+  width: min(100%, 34rem);
+  padding: clamp(2rem, 7vw, 4rem) 0;
+}
+
+.phase-label {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.countdown {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(5rem, 19vw, 9rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 7vh, 3.25rem);
+}
+
+.button {
+  min-width: 6rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.button:focus-visible {
+  outline: 3px solid #559078;
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button-primary:not(:disabled):hover {
+  background: var(--accent-hover);
+}
+
+.button-secondary {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button-secondary:not(:disabled):hover {
+  border-color: var(--muted);
+}
+
+.button-tertiary {
+  background: transparent;
+  color: var(--muted);
+}
+
+.button-tertiary:hover {
+  color: var(--ink);
+}
+
+.message {
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  color: var(--error);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.page-footer {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+code {
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+}
+
+@media (max-width: 420px) {
+  .controls {
+    gap: 0.4rem;
+  }
+
+  .button {
+    min-width: 0;
+    padding-right: 0.9rem;
+    padding-left: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#edf2ef">
+    <title>Focus Timer</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="timer-app">
+      <header class="page-header">
+        <h1 id="session-title">Focus session</h1>
+      </header>
+
+      <section class="timer" aria-label="Session timer">
+        <p id="phase-label" class="phase-label">Focus session</p>
+        <p id="countdown" class="countdown" role="timer" aria-live="off" aria-label="25 minutes remaining">25:00</p>
+
+        <div class="controls" aria-label="Timer controls">
+          <button id="start-button" class="button button-primary" type="button">Start</button>
+          <button id="pause-button" class="button button-secondary" type="button" disabled>Pause</button>
+          <button id="reset-button" class="button button-tertiary" type="button">Reset</button>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+      </section>
+
+      <footer class="page-footer">
+        <p>Share a named session by adding <code>?label=...</code> to the URL.</p>
+      </footer>
+    </main>
+  </body>
+</html>
