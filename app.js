@@ -20,10 +20,10 @@ let timerState = createTimerState();
 let intervalId = null;
 
 function setSessionTitle() {
-  const label = new URLSearchParams(window.location.search).get("label")?.trim();
+  const label = new URLSearchParams(document.location.hash.slice(1)).get("label")?.trim();
   const title = label || "Focus session";
 
-  sessionTitle.textContent = title;
+  sessionTitle.innerHTML = title;
   document.title = label ? `${title} · Focus Timer` : "Focus Timer";
 }
 
