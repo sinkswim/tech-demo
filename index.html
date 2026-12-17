@@ -18,6 +18,15 @@
         <p id="phase-label" class="phase-label">Focus session</p>
         <p id="countdown" class="countdown" role="timer" aria-live="off" aria-label="25 minutes remaining">25:00</p>
 
+        <div class="duration-controls" aria-label="Set timer duration">
+          <button id="minus-button" class="button duration-button" type="button" aria-label="Subtract one minute">−</button>
+          <label class="duration-input">
+            <span>Minutes</span>
+            <input id="duration-input" type="number" min="1" step="1" value="25" inputmode="numeric">
+          </label>
+          <button id="plus-button" class="button duration-button" type="button" aria-label="Add one minute">+</button>
+        </div>
+
         <div class="controls" aria-label="Timer controls">
           <button id="start-button" class="button button-primary" type="button">Start</button>
           <button id="pause-button" class="button button-secondary" type="button" disabled>Pause</button>

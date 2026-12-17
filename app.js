@@ -2,10 +2,13 @@ import {
   createTimerState,
   formatTime,
   pauseTimer,
+  PHASE_DURATIONS,
   PHASE_LABELS,
   startTimer,
   tickTimer,
   resetTimer,
+  adjustTimerMinutes,
+  setTimerMinutes,
 } from "./timer.js";
 
 const sessionTitle = document.getElementById("session-title");
@@ -14,6 +17,9 @@ const countdown = document.getElementById("countdown");
 const startButton = document.getElementById("start-button");
 const pauseButton = document.getElementById("pause-button");
 const resetButton = document.getElementById("reset-button");
+const minusButton = document.getElementById("minus-button");
+const plusButton = document.getElementById("plus-button");
+const durationInput = document.getElementById("duration-input");
 const message = document.getElementById("message");
 
 let timerState = createTimerState();
@@ -34,6 +40,11 @@ function render() {
     "aria-label",
     `${Math.floor(timerState.remainingSeconds / 60)} minutes ${timerState.remainingSeconds % 60} seconds remaining`,
   );
+  const configuredDuration =
+    timerState.durationSeconds ?? PHASE_DURATIONS[timerState.phase];
+  if (document.activeElement !== durationInput) {
+    durationInput.value = String(Math.max(1, Math.ceil(configuredDuration / 60)));
+  }
   startButton.disabled = timerState.isRunning;
   pauseButton.disabled = !timerState.isRunning;
 }
@@ -85,3 +96,8 @@ render();
 startButton.addEventListener("click", () => applyAction(startTimer));
 pauseButton.addEventListener("click", () => applyAction(pauseTimer));
 resetButton.addEventListener("click", () => applyAction(resetTimer));
+minusButton.addEventListener("click", () => applyAction((state) => adjustTimerMinutes(state, -1)));
+plusButton.addEventListener("click", () => applyAction((state) => adjustTimerMinutes(state, 1)));
+durationInput.addEventListener("change", () => {
+  applyAction((state) => setTimerMinutes(state, Number(durationInput.value)));
+});

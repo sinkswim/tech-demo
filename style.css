@@ -88,6 +88,55 @@ h1 {
   margin-top: clamp(2rem, 7vh, 3.25rem);
 }
 
+.duration-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.duration-button {
+  min-width: 3rem;
+  min-height: 3rem;
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.duration-button:hover {
+  border-color: var(--muted);
+}
+
+.duration-input {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.duration-input input {
+  width: 5.5rem;
+  min-height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 650 1rem/1 ui-sans-serif, system-ui, sans-serif;
+  text-align: center;
+}
+
+.duration-input input:focus {
+  border-color: var(--accent);
+  outline: 3px solid #559078;
+  outline-offset: 2px;
+}
+
 .button {
   min-width: 6rem;
   min-height: 3rem;
