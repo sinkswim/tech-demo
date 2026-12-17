@@ -23,7 +23,7 @@ function setSessionTitle() {
   const label = new URLSearchParams(document.location.hash.slice(1)).get("label")?.trim();
   const title = label || "Focus session";
 
-  sessionTitle.innerHTML = title;
+  sessionTitle.textContent = title;
   document.title = label ? `${title} · Focus Timer` : "Focus Timer";
 }
 
