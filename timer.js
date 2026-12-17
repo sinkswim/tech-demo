@@ -69,9 +69,50 @@ export function resetTimer(state) {
   assertTimerState(state);
   return {
     phase: state.phase,
-    remainingSeconds: PHASE_DURATIONS[state.phase],
+    remainingSeconds: state.durationSeconds ?? PHASE_DURATIONS[state.phase],
     isRunning: false,
   };
+}
+
+export function adjustTimer(state, deltaSeconds) {
+  assertTimerState(state);
+
+  if (!Number.isInteger(deltaSeconds)) {
+    throw new RangeError("Timer adjustment must be a whole number of seconds.");
+  }
+
+  const remainingSeconds = Math.max(1, state.remainingSeconds + deltaSeconds);
+  return { ...state, remainingSeconds, durationSeconds: remainingSeconds };
+}
+
+export function adjustTimerMinutes(state, deltaMinutes) {
+  if (!Number.isInteger(deltaMinutes)) {
+    throw new RangeError("Timer adjustment must be a whole number of minutes.");
+  }
+
+  return adjustTimer(state, deltaMinutes * 60);
+}
+
+export function setTimerDuration(state, durationSeconds) {
+  assertTimerState(state);
+
+  if (!Number.isInteger(durationSeconds) || durationSeconds < 1) {
+    throw new RangeError("Timer duration must be a positive whole number of seconds.");
+  }
+
+  return {
+    ...state,
+    remainingSeconds: durationSeconds,
+    durationSeconds,
+  };
+}
+
+export function setTimerMinutes(state, minutes) {
+  if (!Number.isInteger(minutes) || minutes < 1) {
+    throw new RangeError("Timer duration must be a positive whole number of minutes.");
+  }
+
+  return setTimerDuration(state, minutes * 60);
 }
 
 export function tickTimer(state) {
